@@ -1,0 +1,100 @@
+Use the frontend-design skill to substantially refine the Kairos Clients page and simplify access to the Portfolio Simulator.
+
+I am using the existing Kairos screenshots and leadership's Figma mockups as references.
+
+IMPORTANT: The mockups represent requested functional and layout changes. Do NOT copy their visual styling, repetitive placeholder cards, giant welcome banner or generic chart treatment.
+
+## TASK 1: Redesign the Clients page
+
+The current client cards are excessively text-heavy, tightly packed and difficult to scan.
+
+Preserve the client-card grid and the existing shared-layout animation into the client rail, but redesign their information hierarchy.
+
+Each card should communicate:
+
+1. Client name and principal opportunity.
+2. Assets held with Scotia.
+3. Total reported client assets.
+4. A subtle visualization comparing Scotia assets with total assets.
+5. One primary actionable insight, such as a cash balance, retirement gap, maturity or concentration issue.
+6. Clear review status when available.
+
+The Scotia-versus-total figures are mandatory. They must not be removed or hidden.
+
+Use the actual synthetic client fields. Do not invent values or confuse total assets with assets under management.
+
+Reduce repetitive bullets and unnecessary descriptions. Use concise, scannable labels.
+
+Favor a responsive three-column desktop grid if it improves readability.
+
+Do not add the enormous "Welcome to Advisor Desktop" banner from the mockup.
+
+Create a restrained header, integrated search and filters, refined cards and intentional spacing.
+
+Do not imitate the mockup's repeated Robert Taylor placeholder cards. Preserve distinct client identities.
+
+## TASK 2: Improve the Client Workspace presentation
+
+Inspect the existing client detail UI.
+
+Reduce excessive text and repeated information in the client rail, client header and Overview.
+
+Preserve the real workspace tabs, existing portfolio information, opportunity analysis, Timeline and Notes.
+
+Improve spacing, hierarchy, grouping and typography.
+
+Use progressive disclosure: show the important financial information first, with detailed supporting explanations available on interaction.
+
+Do not rebuild the existing financial charts or 3D Journey unless necessary.
+
+Preserve the collapsible, searchable client rail and existing client-specific data.
+
+## TASK 3: Move Simulator out of the tabs
+
+Remove "Simulator" from the persistent Client Workspace tab bar.
+
+Replace it with a prominent but tasteful "Launch Simulator" action in the client workspace.
+
+The simulator must remain fully functional.
+
+Clicking the action should open the existing simulator in a focused full-width workspace, maintaining:
+- Selected client and opportunity.
+- Existing financial calculations.
+- Current product selections.
+- Scenario inputs.
+- A clear return path to the previous client workspace.
+- Deep-link and browser history compatibility.
+
+Also allow contextual launch from Options when a product is being evaluated.
+
+Do not rebuild or duplicate the simulator.
+
+## Visual direction
+
+Premium institutional wealth management software, with clean editorial typography, precise spacing, subtle visualizations and restrained red branding.
+
+Preserve the Kairos light theme.
+
+Avoid AI-generated dashboard aesthetics: repetitive cards, giant KPI banners, random icons, excessive badges, meaningless charts and large empty spaces.
+
+Prioritize readability and coherence over adding new features.
+
+## Acceptance tests
+
+1. Clients page has compact, readable cards.
+2. Scotia assets and total assets are clearly displayed.
+3. Search and filtering still work.
+4. Cards still animate into the client rail.
+5. Selecting a client shows the correct workspace.
+6. Existing client tabs still function.
+7. Simulator no longer appears as a permanent tab.
+8. Launch Simulator opens the existing working tool.
+9. Simulation state remains intact when returning.
+10. Existing simulator links still resolve.
+11. Financial Journey and opportunity functionality remain unaffected.
+
+Render at 1440×900 and inspect the actual UI where browser tools are available.
+
+Do not modify the Dashboard, Markets, calendar or unrelated functionality.
+
+Implement and verify the changes directly.
