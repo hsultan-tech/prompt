@@ -1,0 +1,61 @@
+Use the frontend-design skill to reorganize the existing Kairos market information.
+
+This is a targeted navigation and UI restructuring task. Implement the changes directly, preserving existing application functionality.
+
+## Current problem
+
+The existing Clients / Advisor Desk experience has a Market Summary at the top containing stock information, news and advisor commentary.
+
+There is also market news content further down the existing page.
+
+This information does not belong in the primary client workflow. It adds visual clutter and pushes the actual client opportunities down.
+
+## Required changes
+
+1. Remove the Market Summary from the existing Clients page.
+2. Remove the market news section from the bottom of that page.
+3. Add a dedicated "Markets" item to the main application sidebar.
+4. Move the existing market information into this new workspace, reusing the existing data and logic.
+5. Preserve existing client cards, filters, search, routes and animations.
+
+## Markets visual direction
+
+Create a beautiful, refined financial research workspace consistent with Kairos.
+
+Include:
+- Clear market overview header.
+- Refined market performance visualization.
+- Existing stock and index information where available.
+- A clean market news section with readable headlines and timestamps.
+- Relevant advisor context, with client links where supported.
+- Subtle chart animations and meaningful hover interactions.
+
+Avoid generic market KPI cards, unnecessary gradients, decorative donuts, huge empty panels and excessive paragraphs.
+
+Distinguish actual data sources from synthetic market data. Do not invent live market prices or claim that a feed is connected when it is not.
+
+## Design expectations
+
+Preserve the existing light Kairos design system, restrained Scotiabank-red branding, typography and navigation patterns.
+
+The Markets page should be an intentionally designed destination, not simply the old Market Summary transplanted into a full page.
+
+## Constraints
+
+Do not modify Client Workspace tabs, portfolio simulation, Financial Journey, client records, or opportunity calculations.
+
+## Verification
+
+Inspect the existing components and routes before editing.
+
+Verify that:
+- Market content is gone from Clients.
+- Markets appears in the sidebar and navigates correctly.
+- Existing market information is accessible in Markets.
+- Client cards and their animations still work.
+- No duplicate market panels remain on the old page.
+- The application passes build and lint checks.
+
+Capture and inspect desktop screenshots if browser tools are available.
+
+Implement the changes directly. Do not stop at a design plan.
