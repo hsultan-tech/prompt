@@ -1,0 +1,172 @@
+Implement a new Meeting Mode and Post-Meeting Recap feature inside the existing Kairos application.
+
+**USER STORY:**
+"As an advisor, I want the ability to record, document and give summaries to client meetings, in order to make important discussions available to access after the meeting expires."
+
+This is an urgent feature implementation task. Inspect the existing codebase, then build the feature. Do not stop at a design proposal.
+
+## 1. Inspect existing functionality
+
+Find:
+- The advisor calendar and meeting components.
+- Existing client profiles and client IDs.
+- Current client notes or meeting history functionality.
+- Any existing Vesta-inspired Meeting Mode.
+- Current storage and application architecture.
+- Approved summarization/transcription services, if any.
+
+Reuse what already exists. Do not build duplicate meeting systems.
+
+## 2. Enter Meeting Mode
+
+From a meeting on the existing Calendar, provide an "Enter Meeting Mode" action.
+
+Opening it should display a focused workspace containing:
+- Client name.
+- Meeting title, date and time.
+- Meeting duration/timer.
+- Recording controls.
+- Editable advisor notes.
+- Relevant client context.
+- End Meeting action.
+
+Use Kairos's existing light theme with restrained Scotiabank-red accents.
+
+The interface should be professional and simple, not a generic AI-generated dashboard.
+
+## 3. Implement meeting recording
+
+For the synthetic prototype, use browser microphone recording through MediaRecorder where supported.
+
+Requirements:
+- Explicit recording acknowledgement and permission.
+- Start, Pause, Resume and Stop.
+- Clear visible recording status.
+- Recording duration.
+- Handle microphone permission denial.
+- Stop and release microphone tracks when recording ends or the component closes.
+- Allow audio playback after recording.
+- Store recorded audio locally only for synthetic demonstration data if suitable local storage is available.
+
+Do not claim to capture Teams or remote participants unless an actual supported integration exists.
+
+Do not automatically upload recordings to an external service.
+
+## 4. Implement meeting notes
+
+Allow advisors to write and edit notes during a meeting.
+
+Support:
+- Free-form notes.
+- Key discussion points.
+- Client concerns.
+- Decisions.
+- Action items.
+
+Preserve notes while the meeting is active. Do not lose them if the advisor switches between meeting sections.
+
+## 5. Generate post-meeting recap
+
+When the advisor ends the meeting, transition into a Review Meeting screen.
+
+Show:
+- Meeting overview.
+- Concise summary.
+- Key discussion points.
+- Decisions made.
+- Follow-up actions.
+- Outstanding questions.
+- Recording playback when available.
+- Transcript when available.
+
+Summary generation must use actual available notes or transcript content.
+
+A raw audio recording alone must not trigger a fabricated summary.
+
+If an approved transcription/AI integration exists, reuse it.
+
+Otherwise, implement a clearly labeled demo mode that operates on the advisor's written notes or a predefined synthetic transcript.
+
+Allow the advisor to edit and approve the recap before saving.
+
+Do not invent financial advice, client commitments or decisions.
+
+## 6. Save completed meetings
+
+Create or reuse a meeting record linked to:
+- Meeting ID.
+- Client ID.
+- Start and end time.
+- Meeting status.
+- Notes.
+- Transcript if available.
+- Recording reference if available.
+- Summary.
+- Decisions.
+- Action items.
+
+The meeting should transition through Scheduled, In Progress and Completed states.
+
+Completed meetings must remain accessible after the scheduled meeting ends.
+
+Do not delete records simply because the calendar event has passed. Follow the application's configured data retention rules.
+
+For this synthetic prototype, use existing local persistence mechanisms. Do not invent a production banking backend.
+
+## 7. Client meeting history
+
+Add an accessible Meetings or Meeting History section within the existing Client Workspace if one does not already exist.
+
+Show previous meetings chronologically.
+
+Allow advisors to:
+- Open a completed meeting.
+- Read its saved summary.
+- Review decisions and follow-ups.
+- Access available notes or recordings.
+- Search past synthetic meeting records.
+
+Use the existing client data model and navigation.
+
+## 8. Preserve existing features
+
+Do not break:
+- Calendar Day, Week and Month views.
+- Dashboard.
+- Client Workspace.
+- Financial Journey.
+- Portfolio Simulator.
+- Opportunity analysis.
+- Existing meeting navigation.
+
+Do not implement automated emails, calls, trades or other client-facing actions.
+
+## 9. Verify a complete demo
+
+Use an existing synthetic client such as Maya Chen.
+
+Test this flow:
+
+1. Open the Calendar.
+2. Select Maya's meeting.
+3. Enter Meeting Mode.
+4. Start a microphone recording after permission.
+5. Add meeting notes.
+6. Pause and resume recording.
+7. End the meeting.
+8. Review the generated recap from the available written notes or transcript.
+9. Edit and save the summary.
+10. Navigate away.
+11. Return to Maya's Client Workspace.
+12. Open Meeting History.
+13. Verify the completed meeting and its saved recap are available.
+
+Test microphone denial and the notes-only path too.
+
+Run build and lint checks.
+
+Inspect the actual rendered interface if browser tooling is available.
+
+**The goal is a complete, working meeting-to-recap-to-client-history experience, not merely a recording button and a static AI summary.**
+
+Implement the simplest credible end-to-end vertical slice first. Report any transcription, storage, or approval dependencies rather than pretending they are implemented.
