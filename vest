@@ -1,0 +1,155 @@
+I need to implement a Meeting Preparation feature in Kairos using functionality from our existing Vesta repository.
+
+This is an urgent, PR-focused implementation task. I want a working feature with a clean, reviewable diff, not a large redesign or unnecessary architectural changes.
+
+## CONTEXT
+
+Kairos is an internal Scotiabank wealth advisor intelligence platform using synthetic client data.
+
+We already have calendar functionality, client workspaces, opportunity detection, portfolio information, and some existing meeting recording/recap functionality.
+
+Our team also has a separate Vesta repository with meeting-related functionality that we want to reuse.
+
+Leadership now wants the meeting experience to focus on helping advisors PREPARE for client meetings.
+
+## STEP 1: INVESTIGATE BOTH REPOSITORIES
+
+Before implementing anything:
+
+1. Inspect the existing Kairos meeting, calendar, and client workspace components.
+2. Locate the Vesta repository in the available workspace or neighboring project folders.
+3. Inspect Vesta's meeting feature to understand its actual capabilities.
+4. Determine which components, hooks, utilities, and patterns can be reused in Kairos.
+5. Identify whether Vesta already supports meeting preparation, notes, recording, summaries, or client context.
+
+Do not assume Vesta functionality exists without inspecting it.
+
+If Vesta is not accessible, report that dependency and implement using Kairos's existing architecture rather than inventing an integration.
+
+Do not blindly copy Vesta's styling or introduce unrelated code.
+
+## STEP 2: IMPLEMENT MEETING PREPARATION
+
+Add a polished "Prepare for Meeting" experience accessible from the existing Kairos calendar.
+
+When an advisor selects an upcoming client meeting, they should be able to open a preparation workspace showing:
+
+**Meeting overview**
+- Client name
+- Meeting date and time
+- Meeting purpose
+- Meeting status
+
+**Client briefing**
+- Relevant client profile information
+- Current portfolio summary
+- Assets held with Scotia
+- Client financial goals
+- Active detected opportunities
+
+**Suggested discussion topics**
+- Relevant portfolio concerns
+- Upcoming maturities
+- Important client milestones
+- Questions the advisor should consider asking
+- Missing client information worth clarifying
+
+**Previous meeting context**
+- Previous meeting notes and summaries, when available
+- Outstanding follow-up items
+- Decisions that may need revisiting
+
+**Advisor preparation**
+- Editable meeting agenda
+- Editable preparation notes
+- Checklist of items to discuss
+- Save preparation functionality
+
+Use existing client-specific synthetic data. Never show unrelated clients' information or invent past meeting decisions.
+
+## STEP 3: INTEGRATE WITH EXISTING MEETING MODE
+
+Do not unnecessarily remove or rebuild the existing meeting functionality.
+
+Meeting Preparation should be the pre-meeting experience.
+
+Where existing functionality supports it, the advisor should be able to transition from:
+
+Calendar → Prepare for Meeting → Meeting Mode → Meeting Recap → Meeting History.
+
+Preserve recording, documentation, and post-meeting summaries where already implemented.
+
+If leadership's requirement conflicts with existing features, prefer additive integration rather than destructive replacement.
+
+## STEP 4: UI DESIGN
+
+Use Kairos's existing light visual identity and restrained Scotiabank-red accents.
+
+Make the experience clean, polished, and easy to scan.
+
+Do not copy Vesta's generic dashboard design.
+
+Avoid:
+- Giant text-heavy cards
+- Repeated client information
+- Unnecessary charts
+- Excessive badges
+- Complicated navigation
+- Fake AI-generated summaries
+
+The goal is for an advisor to understand what they need to discuss within 30 seconds.
+
+## STEP 5: KEEP THE IMPLEMENTATION SMALL
+
+This is intended to be a focused pull request.
+
+Reuse existing components, types, state management, and meeting data.
+
+Avoid:
+- New backend architecture
+- External AI integrations without approval
+- New dependencies unless genuinely required
+- Rewriting the calendar
+- Changing unrelated client workspace features
+- Modifying the portfolio simulator or Financial Journey
+
+Do not record real meetings or transmit real client data to external services.
+
+If AI summarization is unavailable, use a clearly labeled synthetic preparation brief constructed from existing client records.
+
+## STEP 6: TEST THE FEATURE
+
+Verify this complete flow:
+
+1. Open Kairos Calendar.
+2. Select an upcoming meeting with Maya Chen.
+3. Click "Prepare for Meeting".
+4. View Maya's actual synthetic portfolio and opportunities.
+5. Review suggested discussion topics.
+6. Edit the agenda and preparation notes.
+7. Save the preparation.
+8. Navigate away and return.
+9. Confirm the preparation is still available for that meeting.
+10. Verify existing Meeting Mode and Recap functionality remains intact.
+
+Also verify that preparing for a different client displays that client's information.
+
+Run build, lint, and relevant tests.
+
+## STEP 7: PREPARE THE PR
+
+When implementation is complete:
+
+- Review the git diff.
+- Remove unrelated changes and debugging code.
+- Check for regressions.
+- Summarize what was reused from Vesta.
+- Identify any features intentionally deferred.
+- Suggest an appropriate PR title and description.
+- Report the files changed and tests run.
+
+Do not automatically push or open a PR unless explicitly authorized.
+
+**PR scope: Integrate Vesta-inspired Meeting Preparation into Kairos, reusing the existing calendar and client intelligence functionality.**
+
+Start by inspecting both repositories, then implement the smallest complete working feature. Do not stop at a plan.
